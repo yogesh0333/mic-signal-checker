@@ -135,7 +135,7 @@ class Checker:
             self.events = []
             self.last_state = ""
             self.started = time.monotonic()
-        self.session_time = datetime.now().isoformat(timespec="seconds")
+            self.session_time = datetime.now().isoformat(timespec="seconds")
             self.stream = sd.RawInputStream(device=device_id, samplerate=self.rate, channels=1,
                                             dtype="int16", blocksize=max(1, self.rate // 10),
                                             callback=self.callback)
