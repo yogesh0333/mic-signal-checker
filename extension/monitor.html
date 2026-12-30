@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic Signal Checker</title>
+<link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+<main>
+<header><span class="eyebrow">LOCAL AUDIO TOOLS</span><h1>Mic Signal Checker</h1>
+<p>Check your microphone while preparing or recording a stream.</p></header>
+<section>
+<h2>Microphone</h2>
+<label for="device">Input device</label>
+<select id="device"><option value="">System default</option></select>
+<div class="actions"><button id="start">Start monitoring</button><button id="stop" disabled>Stop</button></div>
+<p id="error" role="alert"></p>
+</section>
+<section>
+<h2>Live signal</h2>
+<div id="status" role="status" class="status idle">Waiting for microphone</div>
+<div class="meter" role="meter" aria-label="Input level" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" id="meter"><div id="bar"></div></div>
+<div class="readings"><span>RMS <strong id="rms">—</strong></span><span>Peak <strong id="peak">—</strong></span></div>
+<p id="advice">Start monitoring and speak at your normal volume.</p>
+<div class="stats"><span>Clipping intervals <strong id="clips">0</strong></span><span>Possible gaps <strong id="gaps">0</strong></span></div>
+</section>
+<section>
+<h2>Recording check</h2>
+<p>Record a sample from this microphone, then listen with headphones.</p>
+<div class="actions"><button id="record" disabled>Record sample</button><button id="finish" disabled>Finish recording</button></div>
+<audio id="playback" controls hidden></audio>
+<a id="download" hidden>Download recording</a>
+</section>
+<footer>Audio stays in this browser session. Keep this tab open while monitoring. This checks local microphone input, not the final stream or other participants’ audio.</footer>
+</main>
+<script src="monitor.js"></script>
+</body></html>
